@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <!-- Original artwork for Gar Seller Assistant: a torch-lit merchant's stall at a town gate. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#151a33"/>
+      <stop offset=".7" stop-color="#3b2540"/>
+      <stop offset="1" stop-color="#5e3326"/>
+    </linearGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a4038"/>
+      <stop offset="1" stop-color="#2a241f"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a5230"/>
+      <stop offset="1" stop-color="#432a15"/>
+    </linearGradient>
+    <radialGradient id="torch" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffcf70" stop-opacity=".85"/>
+      <stop offset=".4" stop-color="#ff8a2a" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="potionR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b6b"/><stop offset="1" stop-color="#8a1010"/></linearGradient>
+    <linearGradient id="potionB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb2ff"/><stop offset="1" stop-color="#1a3a8a"/></linearGradient>
+    <linearGradient id="potionG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe08a"/><stop offset="1" stop-color="#1e6a1a"/></linearGradient>
+    <radialGradient id="coin" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#fff2b0"/><stop offset=".5" stop-color="#e3b23c"/><stop offset="1" stop-color="#8a5f12"/></radialGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8e9aa8"/><stop offset=".5" stop-color="#e3e9ef"/><stop offset="1" stop-color="#6c7784"/></linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".7" stop-color="#120e0a" stop-opacity="0"/><stop offset="1" stop-color="#120e0a" stop-opacity=".9"/></linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#sky)"/>
+  <g fill="#fff8e0"><circle cx="60" cy="40" r="1.2"/><circle cx="150" cy="22" r="1"/><circle cx="250" cy="50" r="1.3"/><circle cx="420" cy="30" r="1"/><circle cx="520" cy="58" r="1.2"/><circle cx="600" cy="20" r=".9"/></g>
+  <!-- town wall and gate -->
+  <path d="M0 120 L0 300 L640 300 L640 120 L610 120 L610 104 L590 104 L590 120 L560 120 L560 104 L540 104 L540 120 L100 120 L100 104 L80 104 L80 120 L50 120 L50 104 L30 104 L30 120Z" fill="url(#stone)"/>
+  <path d="M0 150 H640 M0 185 H640 M0 220 H640 M0 255 H640" stroke="#1e1915" stroke-width="2"/>
+  <path d="M40 120 V150 M120 150 V185 M200 120 V150 M280 150 V185 M520 150 V185 M600 120 V150 M80 185 V220 M560 185 V220 M160 220 V255 M480 220 V255" stroke="#1e1915" stroke-width="2"/>
+  <path d="M250 300 V200 C250 160 390 160 390 200 V300Z" fill="#0f0b09"/>
+  <path d="M262 300 V204 C262 172 378 172 378 204 V300" fill="none" stroke="#5a4a3a" stroke-width="4"/>
+  <!-- torches -->
+  <circle cx="226" cy="176" r="46" fill="url(#torch)"/><circle cx="414" cy="176" r="46" fill="url(#torch)"/>
+  <rect x="222" y="178" width="8" height="22" fill="#3a2614"/><path d="M226 160 C218 170 220 178 226 180 C232 178 234 170 226 160Z" fill="#ffb347"/>
+  <rect x="410" y="178" width="8" height="22" fill="#3a2614"/><path d="M414 160 C406 170 408 178 414 180 C420 178 422 170 414 160Z" fill="#ffb347"/>
+  <!-- ground -->
+  <rect y="296" width="640" height="64" fill="#2a2018"/>
+  <path d="M0 300 H640" stroke="#4a3a2a" stroke-width="3"/>
+  <!-- stall, left -->
+  <g>
+    <rect x="34" y="236" width="196" height="70" fill="url(#wood)" stroke="#2a170a" stroke-width="3"/>
+    <path d="M34 258 H230 M34 282 H230" stroke="#2a170a" stroke-width="2" opacity=".6"/>
+    <rect x="40" y="150" width="8" height="90" fill="#432a15"/><rect x="216" y="150" width="8" height="90" fill="#432a15"/>
+    <path d="M20 150 L244 150 L232 184 L32 184 Z" fill="#8a1e1e" stroke="#3a0a0a" stroke-width="3"/>
+    <path d="M60 150 L52 184 M100 150 L96 184 M140 150 L140 184 M180 150 L184 184 M220 150 L226 184" stroke="#e8d5a9" stroke-width="10" opacity=".85"/>
+    <path d="M32 184 Q52 196 72 184 Q92 196 112 184 Q132 196 152 184 Q172 196 192 184 Q212 196 232 184" fill="none" stroke="#3a0a0a" stroke-width="3"/>
+    <!-- wares: potions, coins, sword -->
+    <path d="M60 236 v-14 a10 10 0 0 1 4 -8 v-8 h8 v8 a10 10 0 0 1 4 8 v14z" fill="url(#potionR)" stroke="#2a170a" stroke-width="2"/>
+    <path d="M88 236 v-18 a12 12 0 0 1 5 -9 v-7 h8 v7 a12 12 0 0 1 5 9 v18z" fill="url(#potionB)" stroke="#2a170a" stroke-width="2"/>
+    <path d="M120 236 v-12 a9 9 0 0 1 4 -7 v-7 h7 v7 a9 9 0 0 1 4 7 v12z" fill="url(#potionG)" stroke="#2a170a" stroke-width="2"/>
+    <g stroke="#6b4a10" stroke-width="1.5"><ellipse cx="166" cy="232" rx="12" ry="4" fill="url(#coin)"/><ellipse cx="166" cy="227" rx="12" ry="4" fill="url(#coin)"/><ellipse cx="166" cy="222" rx="12" ry="4" fill="url(#coin)"/><ellipse cx="190" cy="232" rx="12" ry="4" fill="url(#coin)"/><ellipse cx="190" cy="227" rx="12" ry="4" fill="url(#coin)"/></g>
+  </g>
+  <!-- weapon rack, right -->
+  <g transform="translate(450 170)">
+    <rect x="0" y="40" width="150" height="10" fill="url(#wood)" stroke="#2a170a" stroke-width="2"/>
+    <rect x="10" y="40" width="8" height="90" fill="#432a15"/><rect x="132" y="40" width="8" height="90" fill="#432a15"/>
+    <path d="M40 10 L46 10 L46 112 L40 112Z" fill="url(#steel)"/><path d="M34 100 H52 V106 H34Z" fill="#c9952c"/><path d="M40 10 L43 0 L46 10Z" fill="#e3e9ef"/>
+    <path d="M78 20 L84 20 L84 120 L78 120Z" fill="#6e4a22"/><path d="M70 22 C70 6 92 6 92 22 L84 30 L78 30Z" fill="url(#steel)"/>
+    <path d="M108 30 L112 30 L112 124 L108 124Z" fill="#6e4a22"/><path d="M110 0 L118 30 L102 30Z" fill="url(#steel)"/>
+  </g>
+  <!-- banner on wall -->
+  <path d="M300 128 H340 V176 L320 166 L300 176Z" fill="#1f3a6a" stroke="#c9952c" stroke-width="2"/>
+  <circle cx="320" cy="146" r="8" fill="none" stroke="#f0cf6a" stroke-width="2"/><path d="M320 140 V152 M314 146 H326" stroke="#f0cf6a" stroke-width="2"/>
+  <rect width="640" height="360" fill="url(#fade)"/>
+</svg>

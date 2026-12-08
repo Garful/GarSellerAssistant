@@ -1,0 +1,22 @@
+{
+  "name": "gar-seller-assistant",
+  "productName": "Gar Seller Assistant",
+  "version": "0.4.0-b",
+  "description": "Auction helper for Monsters & Memories: WTS/WTB lists, /auction message and macro builder, sales history and reports, game log reader.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node tools/dev.mjs",
+    "core": "node tools/build-core.mjs",
+    "host": "node tools/build-host.mjs",
+    "icons": "electron tools/make-icons.mjs",
+    "package": "node tools/package.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "*"
+  },
+  "devDependencies": {
+    "electron": "45.6.1",
+    "esbuild": "0.28.2"
+  }
+}

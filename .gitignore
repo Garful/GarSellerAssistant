@@ -1,0 +1,9 @@
+# Personal data: settings, API keys, lists and sales (never published)
+data/
+# Builds and downloaded packages
+node_modules/
+dist/
+build/dev/
+build/dev-data/
+# Generated from lib/ by tools/build-core.mjs
+ui/core.js

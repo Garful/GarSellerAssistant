@@ -1,0 +1,53 @@
+GAR SELLER ASSISTANT  v0.4b
+An auction helper for Monsters & Memories (unofficial fan tool)
+=================================================================
+
+START IT
+  1. Unzip this folder anywhere, e.g. your Desktop or Documents.
+  2. Double-click  GarSellerAssistant.exe
+     If Windows shows "Windows protected your PC", click
+     "More info", then "Run anyway". (The app isn't code-signed.)
+  3. The first time, a short setup walks you through everything.
+
+  Nothing to install. Everything runs on your PC. Keep the "app"
+  folder next to GarSellerAssistant.exe: the program needs it.
+
+  The window uses Microsoft Edge WebView2, which is built into
+  Windows 11 and comes with Windows Update on Windows 10. On the rare
+  PC that lacks it, the app says so and opens Microsoft's free
+  download page.
+
+HOW IT WORKS
+  * First-time setup reads your game's log files (read-only) for all
+    your characters, then lets you tick the items to auction right away.
+  * Auction House tab:
+      - WTS Item Manager: your sell list. Add Item, Modify (price,
+        OBO / firm, open to trades), remove, and Sold.
+      - Switch to WTB: a buy list that works the same way.
+      - Message Builder: pick a style, click Copy, then in game press
+        Enter, Ctrl+V and Enter. Optional repost reminder.
+  * A green dot means the item's clickable game link is ready. A red
+    dot means it isn't yet: click "Item Link Lookup". It checks your
+    own item log first, then the official game wiki, for that one item.
+  * Trade an item to a player for coin and the tool spots it in your
+    log and offers to record the sale.
+  * Sales History tab: look up past sales, and open the Sales Report
+    Summary for charts and fun stats.
+  * Hover over anything for a short explanation.
+
+YOUR DATA
+  Your lists and sales are saved in the "data" folder next to
+  GarSellerAssistant.exe. To move to a new version, copy that "data"
+  folder into the new one (it works with data from any earlier
+  version), or use Settings > Save a backup / Restore a backup.
+
+AI FEATURES (OPTIONAL, WORK IN PROGRESS)
+  Everything works without AI. With your own Anthropic API key you can
+  try the message polisher and price advice in "Advanced AI Features".
+
+DATA SOURCES
+  Market prices: mnm-db.com.
+  This tool is not affiliated with Niche Worlds Cult.
+  Built with Microsoft WebView2, the Anthropic SDK (MIT licence) and
+  the Cinzel font (SIL Open Font Licence); licence files are in
+  app\licenses.

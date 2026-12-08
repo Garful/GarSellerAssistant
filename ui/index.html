@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'none'">
+<title>Gar Seller Assistant</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Icon set (original line icons) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="9" cy="7" rx="6" ry="2.5"/><path d="M3 7v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V7"/><path d="M9 13.5c3.3 0 6-1.1 6-2.5"/><ellipse cx="15" cy="14" rx="6" ry="2.5"/><path d="M9 14v3c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-3"/></symbol>
+  <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 0 2-2"/><path d="M6 4a2 2 0 0 0-2 2v1h4V6a2 2 0 0 0-2-2z"/><path d="M8 7v11a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-2H12v2a2 2 0 0 1-4 0"/><path d="M11 9h5M11 12h5"/></symbol>
+  <symbol id="i-quill" viewBox="0 0 24 24"><path d="M20 3c-6 1-11 5-13 12l-2 6"/><path d="M20 3c-1 5-4 9-9 11"/><path d="M8 13l3 3"/><path d="M4 21h8"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/><path d="M9 7h6M9 10h4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-orb" viewBox="0 0 24 24"><circle cx="12" cy="10" r="7"/><path d="M8 8.5a4 4 0 0 1 3-3"/><path d="M6 20h12l-2-3H8z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></symbol>
+</svg>
+
+<!-- ================= FIRST-TIME SETUP ================= -->
+<div id="wizard" class="wizard hidden" role="dialog" aria-label="First-time setup">
+  <div class="wiz-frame">
+    <aside class="wiz-side">
+      <img src="art/emblem.svg" alt="" class="wiz-emblem">
+      <h1>First-Time Setup</h1>
+      <ol class="wiz-steps" id="wizSteps"></ol>
+      <button class="btn ghost small" id="wizSkip" title="Skip setup and go straight to the main screen. You can run it again from Settings.">Skip setup</button>
+    </aside>
+    <section class="wiz-body">
+      <div id="wizContent"></div>
+      <footer class="wiz-foot">
+        <button class="btn ghost" id="wizBack" title="Go back one step">Back</button>
+        <span class="spacer"></span>
+        <span class="muted small" id="wizHint"></span>
+        <button class="btn primary big" id="wizNext">Next</button>
+      </footer>
+    </section>
+  </div>
+</div>
+
+<!-- ================= MAIN APP ================= -->
+<div id="app">
+  <header class="banner">
+    <div class="brand">
+      <img src="art/emblem.svg" alt="" class="emblem">
+      <div>
+        <h1>Gar Seller Assistant <span class="version" id="appVersion"></span></h1>
+        <div class="subtitle">Auction helper for Monsters &amp; Memories</div>
+      </div>
+    </div>
+    <div class="chips" id="statusChips"></div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="auction" title="Manage what you're selling or buying, and build your /auction messages."><svg class="ic"><use href="#i-coins"/></svg>Auction House</button>
+    <button class="tab" data-tab="history" title="Look up past sales and see your Sales Report Summary."><svg class="ic"><use href="#i-book"/></svg>Sales History</button>
+    <button class="tab" data-tab="log" title="What the tool reads from your game's log files: detected sales, loot and trades."><svg class="ic"><use href="#i-eye"/></svg>Game Log <span class="badge hidden" id="pendingBadge"></span></button>
+    <button class="tab" data-tab="settings" title="Server, characters, message format, backups."><svg class="ic"><use href="#i-gear"/></svg>Settings</button>
+    <button class="tab" data-tab="ai" title="Optional extras that use your own Anthropic API key. Still being built."><svg class="ic"><use href="#i-orb"/></svg>Advanced AI Features (WIP)</button>
+  </nav>
+
+  <main>
+    <!-- ============ AUCTION HOUSE ============ -->
+    <section class="panel active" id="tab-auction">
+      <div id="pendingBanner"></div>
+      <div class="auction-grid">
+        <div class="col-lists">
+          <section class="card list-card" id="card-WTS" data-kind="WTS">
+            <header class="card-head">
+              <svg class="ic big"><use href="#i-coins"/></svg>
+              <div class="grow">
+                <h2>WTS Item Manager <span class="count" id="count-WTS"></span></h2>
+                <div class="sub">Items you want to sell. Ticked items go into your messages.</div>
+              </div>
+              <button class="btn switch" id="switch-WTS" title="Show your sell list (WTS) and build sell messages. Your buy list (WTB) folds away.">
+                <svg class="ic"><use href="#i-swap"/></svg>Switch to WTS</button>
+            </header>
+            <div class="card-body">
+              <div class="list-tools" id="tools-WTS"></div>
+              <div class="item-list" id="list-WTS"></div>
+            </div>
+          </section>
+
+          <section class="card list-card" id="card-WTB" data-kind="WTB">
+            <header class="card-head">
+              <svg class="ic big"><use href="#i-scroll"/></svg>
+              <div class="grow">
+                <h2>WTB Item Manager <span class="count" id="count-WTB"></span></h2>
+                <div class="sub">Items you want to buy. Ticked items go into your messages.</div>
+              </div>
+              <button class="btn switch" id="switch-WTB" title="Show your buy list (WTB) and build buy messages. Your sell list (WTS) folds away.">
+                <svg class="ic"><use href="#i-swap"/></svg>Switch to WTB</button>
+            </header>
+            <div class="card-body">
+              <div class="list-tools" id="tools-WTB"></div>
+              <div class="item-list" id="list-WTB"></div>
+            </div>
+          </section>
+        </div>
+
+        <div class="col-builder">
+          <section class="card" id="builderCard">
+            <header class="card-head">
+              <svg class="ic big"><use href="#i-quill"/></svg>
+              <div class="grow">
+                <h2>Message Builder <span class="kind-pill" id="builderKind">WTS</span></h2>
+                <div class="sub" id="builderSub"></div>
+              </div>
+            </header>
+            <div class="card-body">
+              <div class="step">
+                <div class="step-n">1</div>
+                <div class="grow">
+                  <div class="step-title">Pick a message style</div>
+                  <div class="seg" id="modeSeg" role="radiogroup">
+                    <button data-mode="all" title="Every ticked item in one message, e.g. &quot;WTS [Sword] [Shield] [Ring]&quot;. Long lists split into extra messages automatically.">
+                      <b>All in one</b><span>WTS [A] [B] [C]</span></button>
+                    <button data-mode="each" title="One message per item with its price, e.g. &quot;WTS [Sword] 2g OBO&quot;. Best when prices matter.">
+                      <b>One per item</b><span>WTS [A] 2g OBO</span></button>
+                  </div>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-n">2</div>
+                <div class="grow">
+                  <div class="step-title">Choose what to show</div>
+                  <div class="opts">
+                    <label class="check opt-all" title="Add each item's price after its link, e.g. &quot;[Sword] 2g&quot;. One-per-item messages always show prices."><input type="checkbox" id="optPrices"> Prices</label>
+                    <label class="check opt-all" title="Add the stack size, e.g. &quot;[Bone Chips] x20&quot;. One-per-item messages always show it."><input type="checkbox" id="optQty"> Quantities</label>
+                    <label class="check" title="End each message with &quot;PST&quot; (please send tell), so buyers know to whisper you."><input type="checkbox" id="optPst"> End with PST</label>
+                    <label class="check" title="Group the lines into blocks you can paste into an in-game macro. Each block fits one macro."><input type="checkbox" id="optMacro"> Macro blocks</label>
+                  </div>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-n">3</div>
+                <div class="grow">
+                  <div class="step-title">Copy and paste into the game <span class="muted small" id="pasteHow"></span></div>
+                  <div id="msgWarnings"></div>
+                  <div id="msgOut" class="msg-out"></div>
+                  <div class="row gap wrap msg-actions">
+                    <button class="btn primary" id="btnCopyAll" title="Copy every message at once, one per line. Handy for pasting into a macro."><svg class="ic"><use href="#i-copy"/></svg>Copy all</button>
+                    <span class="spacer"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="repost">
+                <svg class="ic"><use href="#i-bell"/></svg>
+                <label class="check" title="Optional. Plays a chime and shows a Windows notification every few minutes, and highlights the next message to post."><input type="checkbox" id="repostOn"> Remind me to repost every</label>
+                <input type="number" id="repostMin" min="1" max="120" value="10" class="tiny" title="Minutes between reminders. Most auction channels frown on posting more than every 5 to 10 minutes.">
+                <span>min</span>
+                <span class="muted small" id="repostStatus"></span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SALES HISTORY ============ -->
+    <section class="panel" id="tab-history">
+      <div class="hero-tiles" id="heroTiles"></div>
+      <div class="seg big-seg" id="histSeg">
+        <button data-view="lookup" class="on" title="Search every sale you've recorded."><svg class="ic"><use href="#i-search"/></svg><b>Sales Lookup</b></button>
+        <button data-view="report" title="Charts and fun stats about your trading."><svg class="ic"><use href="#i-chart"/></svg><b>Sales Report Summary</b></button>
+      </div>
+
+      <div id="view-lookup">
+        <section class="card">
+          <div class="card-body">
+            <div class="filters">
+              <div class="search-box grow" title="Type part of an item name, a buyer, or a character."><svg class="ic"><use href="#i-search"/></svg><input id="histQ" placeholder="Search items, buyers or characters, e.g. bone chips"></div>
+              <select id="histChar" title="Only show sales made by this character."><option value="">All characters</option></select>
+              <div class="seg small-seg" id="histRange" title="Quick date ranges">
+                <button data-days="7" title="Sales from the last 7 days">7 days</button>
+                <button data-days="30" title="Sales from the last 30 days">30 days</button>
+                <button data-days="" class="on" title="Every sale">All time</button>
+              </div>
+              <label class="small" title="Only show sales on or after this date.">From <input type="date" id="histFrom"></label>
+              <label class="small" title="Only show sales on or before this date.">To <input type="date" id="histTo"></label>
+            </div>
+            <div class="hist-summary" id="histSummary"></div>
+          </div>
+        </section>
+        <section class="card">
+          <header class="card-head"><div class="grow"><h2>Average prices per item</h2><div class="sub">What each item has sold for, across the sales shown. Use it to price your next listing.</div></div></header>
+          <div class="card-body"><div class="table-wrap"><table class="grid" id="histItems"></table></div></div>
+        </section>
+        <section class="card">
+          <header class="card-head"><div class="grow"><h2>Every sale</h2><div class="sub">Fix a mistake with Edit, or put an item back on your sell list with Relist.</div></div></header>
+          <div class="card-body">
+            <div id="histEmpty" class="empty hidden"><img src="art/chest.svg" alt=""><p>No sales match. Sales appear here when you click <b>Sold</b> on an item, or confirm a trade the tool spotted in your game log.</p></div>
+            <div class="table-wrap"><table class="grid" id="histRows"></table></div>
+          </div>
+        </section>
+      </div>
+
+      <div id="view-report" class="hidden"></div>
+    </section>
+
+    <!-- ============ GAME LOG ============ -->
+    <section class="panel" id="tab-log">
+      <div class="log-grid">
+        <section class="card">
+          <header class="card-head"><svg class="ic big"><use href="#i-eye"/></svg><div class="grow"><h2>Log watcher</h2><div class="sub">The tool reads your game's own ledger files (read-only) every few seconds.</div></div>
+            <button class="btn small" id="btnRescan" title="Read every log file again now. Use this if a trade or loot hasn't shown up yet.">Rescan now</button></header>
+          <div class="card-body"><div class="kv" id="logStatus"></div></div>
+        </section>
+        <section class="card">
+          <header class="card-head"><svg class="ic big"><use href="#i-link"/></svg><div class="grow"><h2>Item link database</h2><div class="sub">Links make items clickable in chat. New ones are added each time you loot or trade.</div></div></header>
+          <div class="card-body"><div class="kv" id="linkStats"></div></div>
+        </section>
+      </div>
+      <section class="card">
+        <header class="card-head"><svg class="ic big"><use href="#i-coins"/></svg><div class="grow"><h2>Detected sales</h2><div class="sub">When you trade an item to a player for coin, it shows up here. Record it to add it to your sales history.</div></div></header>
+        <div class="card-body"><div id="historyImport"></div><div id="pendingList"></div></div>
+      </section>
+      <section class="card">
+        <header class="card-head"><svg class="ic big"><use href="#i-scroll"/></svg><div class="grow"><h2>Recent loot <span class="muted small" id="lootHoursLbl"></span></h2><div class="sub">Items your characters picked up. Click + Sell to put one on your sell list.</div></div></header>
+        <div class="card-body"><div class="table-wrap"><table class="grid" id="lootTable"></table></div></div>
+      </section>
+      <section class="card">
+        <header class="card-head"><svg class="ic big"><use href="#i-swap"/></svg><div class="grow"><h2>Recent trades</h2><div class="sub">Every player trade in your logs, newest first.</div></div></header>
+        <div class="card-body"><div class="table-wrap"><table class="grid" id="tradeTable"></table></div></div>
+      </section>
+      <section class="card">
+        <header class="card-head"><svg class="ic big"><use href="#i-link"/></svg><div class="grow"><h2>Add links by pasting</h2><div class="sub">Got item links from a friend? Paste them here to save them.</div></div></header>
+        <div class="card-body">
+          <textarea id="pasteLinks" rows="3" placeholder='Paste text that contains links, e.g. <a href="item|5f1e...">[Bone Chips]</a>' title="Paste any text with game links in it. Every link found is saved."></textarea>
+          <div class="row gap"><button class="btn" id="btnPasteLinks" title="Find every game link in the text above and save it.">Save links</button><span class="small muted" id="pasteResult"></span></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section class="panel" id="tab-settings">
+      <form id="settingsForm" class="settings">
+        <section class="card">
+          <header class="card-head"><svg class="ic big"><use href="#i-coins"/></svg><div class="grow"><h2>Server and prices</h2></div></header>
+          <div class="card-body form-grid">
+            <label title="Prices come from /auction posts on this server, and the tool reads your characters on this server.">Server <select name="server" id="setServer"></select></label>
+            <label title="How many days of market posts the median price uses. Shorter follows recent changes; longer is steadier.">Price history (days) <input name="priceWindowDays" type="number" min="1" max="365"></label>
+            <div class="full row gap"><button type="button" class="btn small" id="btnRefreshPrices" title="Download the latest prices from mnm-db.com now. They also update by themselves every 10 minutes.">Update prices now</button><span class="small muted" id="priceMeta"></span></div>
+          </div>
+        </section>
+        <section class="card">
+          <header class="card-head"><svg class="ic big"><use href="#i-crown"/></svg><div class="grow"><h2>Characters</h2><div class="sub">Characters found in your game logs. Untick any you don't want the tool to read.</div></div></header>
+          <div class="card-body">
+            <div id="charList" class="char-list"></div>
+            <div class="row gap"><input id="altName" placeholder="e.g. Goodpuppy" title="Type a character name the logs don't show (for example one on another PC), then click Add Alt."><button type="button" class="btn small" id="btnAddAlt" title="Add a character by hand, so you can note which character holds an item.">Add Alt</button></div>
+          </div>
+        </section>
+        <section class="card">
+          <header class="card-head"><svg class="ic big"><use href="#i-quill"/></svg><div class="grow"><h2>Messages</h2></div></header>
+          <div class="card-body form-grid">
+            <label title="Messages longer than this are split or flagged. The game's limit is about 250 characters.">Max message length <input name="maxMessageLength" type="number" min="40" max="1000"></label>
+            <label title="How many lines go into each macro block.">Lines per macro <input name="macroMaxLines" type="number" min="1" max="20"></label>
+            <label title="What goes between items in an all-in-one message. Usually a space; some players like &quot; | &quot;.">Item separator <input name="listSeparator" placeholder="(a single space)"></label>
+            <label class="check" title="Start every line with /auction so it goes straight to the auction channel when pasted."><input type="checkbox" name="includeCommand"> Start messages with /auction</label>
+            <label class="full" title="How a game link is written. {id} is the link id and {name} the item name. Only change this if the game's format changes.">Link format <input name="linkTemplate"></label>
+          </div>
+        </section>
+        <section class="card">
+          <header class="card-head"><svg class="ic big"><use href="#i-eye"/></svg><div class="grow"><h2>Game log</h2></div></header>
+          <div class="card-body form-grid">
+            <label class="full" title="The Monsters and Memories folder that holds your server and character folders. Leave blank to use the usual place.">Game folder
+              <span class="row gap"><input name="logRoot" class="grow" id="setLogRoot"><button type="button" class="btn small" id="btnBrowseLog" title="Pick the folder in a window"><svg class="ic"><use href="#i-folder"/></svg>Browse</button></span></label>
+            <label title="How far back the Recent loot list goes.">Recent loot window (hours) <input name="lootHours" type="number" min="1" max="720"></label>
+            <label class="check" title="When a trade matches an item on your sell list, record the sale without asking. You can still undo it in Sales History."><input type="checkbox" name="autoConfirmSales"> Record matching sales automatically</label>
+            <label class="full" title="Optional. A Partner API key from a wiki admin makes Item Link Lookup more reliable.">Wiki Partner API key <input name="wikiPartnerKey" type="password" autocomplete="off"></label>
+          </div>
+        </section>
+        <div class="row gap save-row"><button class="btn primary big" type="submit" title="Save all settings on this page">Save settings</button><span class="small good" id="setSaved"></span></div>
+        <section class="card">
+          <header class="card-head"><svg class="ic big"><use href="#i-folder"/></svg><div class="grow"><h2>Your data</h2><div class="sub" id="dataDirLine"></div></div></header>
+          <div class="card-body row gap wrap">
+            <button type="button" class="btn" id="btnBackup" title="Save your lists and sales to a file, e.g. before moving to a new version.">Save a backup</button>
+            <button type="button" class="btn" id="btnRestore" title="Load lists and sales from a backup file. This replaces what's in the tool now.">Restore a backup</button>
+            <button type="button" class="btn" id="btnOpenData" title="Open the folder where the tool keeps your data.">Open data folder</button>
+            <button type="button" class="btn" id="btnRerunSetup" title="Walk through the first-time setup steps again. Nothing is deleted.">Run first-time setup again</button>
+            <button type="button" class="btn ghost" id="btnUnhide" title="Show items you hid from the &quot;in your bags&quot; lists again.">Unhide hidden items</button>
+          </div>
+        </section>
+      </form>
+    </section>
+
+    <!-- ============ AI ============ -->
+    <section class="panel" id="tab-ai">
+      <section class="card">
+        <header class="card-head"><svg class="ic big"><use href="#i-orb"/></svg><div class="grow"><h2>Advanced AI Features (WIP)</h2><div class="sub">Optional and still being built. Everything else in the tool works without this.</div></div></header>
+        <div class="card-body">
+          <form id="aiForm" class="form-grid">
+            <label title="Your own key from console.anthropic.com. It stays on this PC in the data folder.">Anthropic API key <input name="apiKey" type="password" autocomplete="off"></label>
+            <label title="Which Claude model to use. Leave the default unless you know you want another.">Model <input name="model"></label>
+            <div class="full row gap">
+              <button class="btn primary" type="submit" title="Save the key and model">Save</button>
+              <button class="btn" type="button" id="btnAiTest" title="Send one tiny request to check the key works">Test key</button>
+              <button class="btn ghost danger" type="button" id="btnAiClear" title="Delete the saved key from this PC">Remove key</button>
+              <span id="aiStatus" class="small"></span>
+            </div>
+          </form>
+        </div>
+      </section>
+      <section class="card ai-feature">
+        <header class="card-head"><div class="grow"><h2>Polish my messages <span class="lock-note">· add a key above to unlock</span></h2><div class="sub">Rewrites your current messages to be punchier. Item links are kept exactly as they are.</div></div></header>
+        <div class="card-body">
+          <div class="row gap"><input id="aiStyle" class="grow" placeholder="Style, e.g. friendly, short, old-school MMO slang" title="Describe the tone you want. Leave blank for a sensible default."><button class="btn" id="btnAiPolish" title="Rewrite the messages from the Message Builder">Polish</button></div>
+          <div id="aiPolishOut" class="msg-out"></div>
+        </div>
+      </section>
+      <section class="card ai-feature">
+        <header class="card-head"><div class="grow"><h2>Price advice <span class="lock-note">· add a key above to unlock</span></h2><div class="sub">On the Auction House tab, open Modify on an item and click Ask AI for a suggested price.</div></div></header>
+      </section>
+    </section>
+  </main>
+</div>
+
+<dialog id="dlg"><form method="dialog" id="dlgForm"></form></dialog>
+<div id="toast" class="toast hidden" role="status"></div>
+<div id="tipPop" class="tip-pop" role="tooltip"></div>
+<script src="core.js"></script>
+<script src="bridge.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
