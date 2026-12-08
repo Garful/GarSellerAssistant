@@ -1,7 +1,7 @@
 {
   "name": "gar-seller-assistant",
   "productName": "Gar Seller Assistant",
-  "version": "0.4.0-b",
+  "version": "0.4.0-c",
   "description": "Auction helper for Monsters & Memories: WTS/WTB lists, /auction message and macro builder, sales history and reports, game log reader.",
   "private": true,
   "type": "module",
