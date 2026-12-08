@@ -2,7 +2,35 @@
 
 A portable Windows app that helps you auction items in **Monsters & Memories**. Recipients unzip the release (about 1 MB) and double-click **`GarSellerAssistant.exe`**. There's nothing to install and no AI or account is needed.
 
-> **No-Node branch (versions 0.4a, 0.4b, 0.4c, …).** This branch runs the app logic inside the window instead of in a bundled Node.js, so the zip is about 1 MB instead of 35 MB. It is now the only line in development. The older Node.js line, in the `Gar Seller Assistant` folder next to this one, stopped at v0.4 and is no longer updated.
+## Download
+
+**[Download the latest version](https://github.com/Garful/GarSellerAssistant/releases/latest)**: get the zip under **Assets**, unzip it anywhere and run `GarSellerAssistant.exe`. Windows 10 or 11.
+
+The app isn't code-signed yet, so Windows may show "Windows protected your PC". Click **More info**, then **Run anyway**.
+
+## Screenshots
+
+**Auction House:** your sell list with market prices and undercut warnings, and the /auction message builder.
+
+![Auction House tab](docs/screenshots/1-sell-list.png)
+
+**Sales History:** income totals, merchant rank and average prices per item.
+
+![Sales History tab](docs/screenshots/2-sales-history.png)
+
+**Game Log:** what the tool reads from your game's ledger files: detected sales, recent loot and the item link database.
+
+![Game Log tab](docs/screenshots/4-log.png)
+
+**Settings:** server, characters, message format and game folder.
+
+![Settings tab](docs/screenshots/3-settings.png)
+
+## Questions
+
+This tool was created by Gar Baenre on Trem. Feel free to contact in game if you have any questions.
+
+![Info box](docs/screenshots/5-info.png)
 
 ## What it does
 
