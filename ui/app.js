@@ -1721,3 +1721,12 @@ document.addEventListener('mouseout', (e) => {
   if (tipTarget && !tipTarget.contains(e.relatedTarget)) hideTip();
 });
 ['scroll', 'mousedown', 'keydown'].forEach((ev) => document.addEventListener(ev, hideTip, true));
+
+// ---------- info ----------
+$('#btnInfo').addEventListener('click', () =>
+  openDialog(
+    `<h2>${icon('info', 'big')} About Gar Seller Assistant</h2>
+    <p>This tool was created by Gar Baenre on Trem.  Feel free to contact in game if you have any questions.</p>
+    <div class="dlg-actions"><button class="btn primary" value="cancel" formnovalidate>Close</button></div>`,
+  ),
+);

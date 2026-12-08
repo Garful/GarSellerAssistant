@@ -70,6 +70,7 @@ svg.ic.big { width: 26px; height: 26px; color: var(--gold); stroke-width: 1.5; }
 .emblem { width: 76px; height: 76px; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .7)); }
 .banner h1 { font-size: 30px; color: var(--gold-2); text-shadow: 0 2px 0 #000, 0 0 18px rgba(240, 190, 90, .35); }
 .subtitle { font-family: var(--display); color: var(--parch); opacity: .85; letter-spacing: .08em; font-size: 13px; text-shadow: 0 1px 2px #000; }
+.info-btn { vertical-align: 6px; margin-left: 4px; }
 .version { font-size: 13px; color: var(--muted); font-family: var(--body); font-weight: 400; vertical-align: 4px; }
 .chips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; max-width: 55%; }
 .chip {
