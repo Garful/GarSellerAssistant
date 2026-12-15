@@ -21,6 +21,8 @@ function fmt(cp) {
   return (cp < 0 ? '-' : '') + out.join(' ');
 }
 /** Short form for chart axes: 1.2p, 35g, 80s. */
+// Suggested prices are rounded to the nearest silver (100c), never below 1s.
+const roundSilver = (cp) => (cp == null || !Number.isFinite(cp) ? cp : Math.max(100, Math.round(cp / 100) * 100));
 function fmtShort(cp) {
   if (!cp) return '0';
   for (const k of ['p', 'g', 's']) if (cp >= UNIT[k]) return +(cp / UNIT[k]).toFixed(cp >= UNIT[k] * 10 ? 0 : 1) + k;
@@ -479,13 +481,19 @@ function itemDialog(kind, item) {
     const def = kind === 'WTB' ? m?.wtbMedian ?? m?.median : m?.median;
     if (def) chips.push([`Market ${fmt(def)}`, def, 'Use the market price']);
     if (isWts && m?.lowestNow) {
-      const raw = m.lowestNow.unit * 0.95;
-      const step = Math.pow(10, Math.max(0, Math.floor(Math.log10(raw)) - 1)); // keep 2 significant digits
-      const under = Math.max(1, Math.floor(raw / step) * step);
+      // 5% under the cheapest seller, to the nearest silver; one silver lower if rounding lands on their price.
+      let under = roundSilver(m.lowestNow.unit * 0.95);
+      if (under >= m.lowestNow.unit) under = Math.max(100, under - 100);
       chips.push([`Undercut ${fmt(under)}`, under, `5% under the cheapest seller right now (${m.lowestNow.player})`]);
     }
-    if (info.allSales?.length) chips.push([`Your last sale ${fmt(info.allSales[0].unit)}`, info.allSales[0].unit, 'What you got last time']);
-    if (isWts && info.vendorUnit) chips.push([`Vendor ×2 ${fmt(info.vendorUnit * 2)}`, info.vendorUnit * 2, 'Twice what a vendor pays: a floor for quick sales']);
+    if (info.allSales?.length) {
+      const last = roundSilver(info.allSales[0].unit);
+      chips.push([`Your last sale ${fmt(last)}`, last, `What you got last time (${fmt(info.allSales[0].unit)}), to the nearest silver`]);
+    }
+    if (isWts && info.vendorUnit) {
+      const v2 = roundSilver(info.vendorUnit * 2);
+      chips.push([`Vendor ×2 ${fmt(v2)}`, v2, 'Twice what a vendor pays, to the nearest silver: a floor for quick sales']);
+    }
     $('#dChips').innerHTML = chips.length ? `<span class="small muted" style="align-self:center">Quick prices:</span>` + chips.map(([t, v, tip]) => `<button type="button" class="pchip" data-price="${v}" title="${esc(tip)}. Click to use it.">${esc(t)}</button>`).join('') + `<button type="button" class="pchip" data-price="" title="Clear your price and follow the market median.">Use market</button>` : '';
     if (!editing && !$('#dPrice').value) $('#dPrice').placeholder = def ? `blank = ${fmt(def)} (market)` : 'no market price: set one';
   }
@@ -674,6 +682,7 @@ function renderBuilderControls() {
   $('#optQty').checked = !!b.qty;
   $('#optPst').checked = !!b.pst;
   $('#optMacro').checked = !!b.macro;
+  $('#optHideEach').checked = !!b.hideEach;
   $$('.opt-all').forEach((x) => x.classList.toggle('hidden', b.mode === 'each'));
   $('#pasteHow').textContent = b.macro ? '(paste each block into a new macro)' : '(in game: press Enter, then Ctrl+V)';
 }
@@ -687,7 +696,7 @@ $('#modeSeg').addEventListener(
     buildMsgs();
   }),
 );
-for (const [id, key] of [['optPrices', 'prices'], ['optQty', 'qty'], ['optPst', 'pst'], ['optMacro', 'macro']])
+for (const [id, key] of [['optPrices', 'prices'], ['optQty', 'qty'], ['optPst', 'pst'], ['optMacro', 'macro'], ['optHideEach', 'hideEach']])
   $('#' + id).addEventListener(
     'change',
     guard(async (e) => {
@@ -711,7 +720,7 @@ async function buildMsgs() {
     $('#btnCopyAll').disabled = true;
     return;
   }
-  const r = await api('/api/messages', { body: { kind, mode: b.mode, includePrices: b.prices, includeQty: b.qty, pst: b.pst } });
+  const r = await api('/api/messages', { body: { kind, mode: b.mode, includePrices: b.prices, includeQty: b.qty, pst: b.pst, hideEach: b.hideEach } });
   if (seq !== buildSeq) return;
   lastMsg = r;
   $('#btnCopyAll').disabled = false;
@@ -1579,7 +1588,7 @@ async function wizPreview() {
     return;
   }
   const b = B();
-  const r = await api('/api/messages', { body: { kind: 'WTS', mode: b.mode, includePrices: b.prices, includeQty: b.qty, pst: b.pst } });
+  const r = await api('/api/messages', { body: { kind: 'WTS', mode: b.mode, includePrices: b.prices, includeQty: b.qty, pst: b.pst, hideEach: b.hideEach } });
   renderMsgs(el, { ...r, lines: r.lines.slice(0, 4) }, false);
   if (r.lines.length > 4) el.insertAdjacentHTML('beforeend', `<p class="muted small">…and ${plural(r.lines.length - 4, 'more message')}.</p>`);
 }
